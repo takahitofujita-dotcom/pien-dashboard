@@ -29,6 +29,8 @@ ERRORS: list[str] = []
 
 FINRA_URL = "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx"
 MULTPL_URL = "https://www.multpl.com/shiller-pe/table/by-month"
+SHILLER_PAGE = "https://shillerdata.com/"
+CAPE_SOURCE = {"name": None}
 
 
 # ================================================================ 取得
@@ -103,6 +105,56 @@ def shiller_cape(offline: Path | None) -> pd.Series:
     return s[~s.index.duplicated(keep="last")]
 
 
+def shillerdata_cape(offline: Path | None) -> pd.Series:
+    """Shiller教授の公式データ（shillerdata.com の ie_data.xls、Data シートの CAPE 列）。
+    ファイルのURLは更新のたびに変わるので、トップページからリンクを探す。"""
+    import re
+    if offline:
+        raw = pd.read_csv(offline / "shiller.csv", header=None)
+    else:
+        page = requests.get(SHILLER_PAGE, headers=UA, timeout=30)
+        page.raise_for_status()
+        m = re.search(r'(?:https?:)?//[^"\']+ie_data\.xls[^"\']*', page.text)
+        if not m:
+            raise RuntimeError("shillerdata.com: ie_data.xls のリンクが見つかりません（サイト構成が変わった可能性）")
+        url = m.group(0)
+        url = "https:" + url if url.startswith("//") else url
+        r = requests.get(url, headers=UA, timeout=60)
+        r.raise_for_status()
+        raw = pd.read_excel(io.BytesIO(r.content), sheet_name="Data", header=None)
+    # 見出し行から "CAPE" の列を探す（列位置が変わっても追従する）
+    head = raw.head(12).astype(str)
+    cols = [c for c in raw.columns if head[c].str.strip().eq("CAPE").any()]
+    if not cols:
+        raise RuntimeError("shillerdata.com: CAPE 列が見つかりません")
+    out = {}
+    for d, v in zip(raw.iloc[:, 0], raw[cols[0]]):
+        d, v = pd.to_numeric(d, errors="coerce"), pd.to_numeric(v, errors="coerce")
+        if pd.isna(d) or pd.isna(v):
+            continue
+        # 年月は 2026.01=1月、2026.1=10月 という小数表記。小数2桁にそろえて読む
+        y, mth = f"{d:.2f}".split(".")
+        out[pd.Period(f"{y}-{mth}", "M")] = float(v)
+    if len(out) < 24:
+        raise RuntimeError("shillerdata.com: CAPE を読み取れません")
+    return pd.Series(out).sort_index()
+
+
+def cape_series(offline: Path | None) -> pd.Series:
+    """multpl.com → 失敗したら shillerdata.com。両方失敗したときだけエラー扱い。"""
+    errs = []
+    for name, fn in (("multpl.com", shiller_cape), ("shillerdata.com（Shiller教授の公式データ）", shillerdata_cape)):
+        try:
+            s = fn(offline)
+            CAPE_SOURCE["name"] = name
+            if errs:
+                print(f"  CAPE: {errs[0]} → {name} から取得")
+            return s
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"{name} 失敗（{type(e).__name__}）")
+    raise RuntimeError(" / ".join(errs))
+
+
 def safe(name: str, fn, *a):
     try:
         return fn(*a)
@@ -158,7 +210,7 @@ def build(offline: Path | None) -> dict:
     fsi = safe("STLFSI4", fred, "STLFSI4", offline)
     real = safe("DFII10", fred, "DFII10", offline)
     margin = safe("FINRA証拠金債務", finra_margin, offline)
-    cape = safe("シラーCAPE", shiller_cape, offline)
+    cape = safe("シラーCAPE", cape_series, offline)
 
     # ---------- 日次：有頂天・パニック
     d = pd.DataFrame({"ndx": ndx})
@@ -284,7 +336,7 @@ def build(offline: Path | None) -> dict:
             "NDX・VIX・VIX3M": "Yahoo Finance（yfinance）",
             "STLFSI4・米10年実質金利(DFII10)": "FRED（セントルイス連銀）",
             "証拠金債務": "FINRA Margin Statistics",
-            "シラーCAPE": "multpl.com",
+            "シラーCAPE": (CAPE_SOURCE["name"] or "取得できず") + "（manual/overrides.csv があればそちらを優先）",
             "予想EPS修正ランプ": "手入力（manual/eps.csv）",
         },
     }

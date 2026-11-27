@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27 18:14 JST",
+ "generated_at": "2026-11-27 19:11 JST",
  "data_date": "2026-11-25",
  "cards": [
   {
@@ -153,11 +153,11 @@
    "max": 15,
    "signal": 12.5,
    "score": 10.0,
-   "prev": 7.5,
+   "prev": 12.5,
    "status": "平常",
    "complete": true,
    "asof": "2026-10",
-   "last_signal": "2026-05",
+   "last_signal": "2026-09",
    "materials": [
     {
      "key": "cape",
@@ -4244,204 +4244,204 @@
  "monthly": [
   {
    "d": "2023-12",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 5.0,
+   "cape": 31.45,
    "margin": 2.7,
    "dev": 14.1
   },
   {
    "d": "2024-01",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 7.5,
+   "cape": 32.05,
    "margin": 15.5,
    "dev": 12.9
   },
   {
    "d": "2024-02",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 5.0,
+   "cape": 33.04,
    "margin": 9.5,
    "dev": 15.3
   },
   {
    "d": "2024-03",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 7.5,
+   "cape": 33.75,
    "margin": 19.0,
    "dev": 13.7
   },
   {
    "d": "2024-04",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 5.0,
+   "cape": 33.14,
    "margin": 21.5,
    "dev": 6.7
   },
   {
    "d": "2024-05",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 7.5,
+   "cape": 33.77,
    "margin": 22.7,
    "dev": 11.2
   },
   {
    "d": "2024-06",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 34.81,
    "margin": 25.7,
    "dev": 15.3
   },
   {
    "d": "2024-07",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 7.5,
+   "cape": 35.44,
    "margin": 18.8,
    "dev": 10.0
   },
   {
    "d": "2024-08",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 5.0,
+   "cape": 34.92,
    "margin": 14.2,
    "dev": 8.3
   },
   {
    "d": "2024-09",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 7.5,
+   "cape": 35.66,
    "margin": 15.7,
    "dev": 8.9
   },
   {
    "d": "2024-10",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 7.5,
+   "cape": 36.59,
    "margin": 19.4,
    "dev": 5.7
   },
   {
    "d": "2024-11",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 37.35,
    "margin": 28.3,
    "dev": 9.4
   },
   {
    "d": "2024-12",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 37.71,
    "margin": 34.8,
    "dev": 7.7
   },
   {
    "d": "2025-01",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 37.13,
    "margin": 28.3,
    "dev": 8.3
   },
   {
    "d": "2025-02",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 37.19,
    "margin": 33.5,
    "dev": 3.4
   },
   {
    "d": "2025-03",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 5.0,
+   "cape": 34.78,
    "margin": 23.6,
    "dev": -5.1
   },
   {
    "d": "2025-04",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 5.0,
+   "cape": 32.62,
    "margin": 12.3,
    "dev": -3.0
   },
   {
    "d": "2025-05",
-   "bubble": 0.0,
-   "cape": null,
+   "bubble": 5.0,
+   "cape": 35.08,
    "margin": 9.7,
    "dev": 4.8
   },
   {
    "d": "2025-06",
-   "bubble": 2.5,
-   "cape": null,
+   "bubble": 7.5,
+   "cape": 36.11,
    "margin": 13.8,
    "dev": 9.9
   },
   {
    "d": "2025-07",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 37.47,
    "margin": 24.5,
    "dev": 10.7
   },
   {
    "d": "2025-08",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 37.85,
    "margin": 26.1,
    "dev": 9.9
   },
   {
    "d": "2025-09",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 12.5,
+   "cape": 38.58,
    "margin": 32.9,
    "dev": 14.1
   },
   {
    "d": "2025-10",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 12.5,
+   "cape": 39.21,
    "margin": 38.5,
    "dev": 17.2
   },
   {
    "d": "2025-11",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 12.5,
+   "cape": 39.15,
    "margin": 45.2,
    "dev": 13.5
   },
   {
    "d": "2025-12",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 12.5,
+   "cape": 39.59,
    "margin": 36.3,
    "dev": 10.2
   },
   {
    "d": "2026-01",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 39.66,
    "margin": 36.3,
    "dev": 8.4
   },
   {
    "d": "2026-02",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 39.05,
    "margin": 36.5,
    "dev": 3.5
   },
   {
    "d": "2026-03",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 37.09,
    "margin": 36.5,
    "dev": -2.8
   },
   {
    "d": "2026-04",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 12.5,
+   "cape": 38.23,
    "margin": 38.7,
    "dev": 10.7
   },
@@ -4454,29 +4454,29 @@
   },
   {
    "d": "2026-06",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 12.5,
+   "cape": 40.35,
    "margin": 53.7,
    "dev": 16.3
   },
   {
    "d": "2026-07",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 40.26,
    "margin": 49.0,
    "dev": 6.7
   },
   {
    "d": "2026-08",
-   "bubble": 5.0,
-   "cape": null,
+   "bubble": 10.0,
+   "cape": 41.09,
    "margin": 38.6,
    "dev": 9.3
   },
   {
    "d": "2026-09",
-   "bubble": 7.5,
-   "cape": null,
+   "bubble": 12.5,
+   "cape": 40.27,
    "margin": 37.2,
    "dev": 10.9
   },
@@ -5144,25 +5144,25 @@
     "d": "2026-01",
     "model": "bubble",
     "video": 7.5,
-    "mine": 5.0
+    "mine": 10.0
    },
    {
     "d": "2026-02",
     "model": "bubble",
     "video": 7.5,
-    "mine": 5.0
+    "mine": 10.0
    },
    {
     "d": "2026-03",
     "model": "bubble",
     "video": 7.5,
-    "mine": 5.0
+    "mine": 10.0
    },
    {
     "d": "2026-04",
     "model": "bubble",
     "video": 7.5,
-    "mine": 7.5
+    "mine": 12.5
    },
    {
     "d": "2026-05",
@@ -5174,25 +5174,25 @@
     "d": "2026-06",
     "model": "bubble",
     "video": 12.5,
-    "mine": 7.5
+    "mine": 12.5
    },
    {
     "d": "2026-07",
     "model": "bubble",
     "video": 10.0,
-    "mine": 5.0
+    "mine": 10.0
    },
    {
     "d": "2026-08",
     "model": "bubble",
     "video": 10.0,
-    "mine": 5.0
+    "mine": 10.0
    },
    {
     "d": "2026-09",
     "model": "bubble",
     "video": 10.0,
-    "mine": 7.5
+    "mine": 12.5
    },
    {
     "d": "2026-10",
@@ -5204,14 +5204,12 @@
   "hit": 48,
   "n": 48
  },
- "errors": [
-  "シラーCAPE: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/table/by-month (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 61] Connection refused\"))"
- ],
+ "errors": [],
  "sources": {
   "NDX・VIX・VIX3M": "Yahoo Finance（yfinance）",
   "STLFSI4・米10年実質金利(DFII10)": "FRED（セントルイス連銀）",
   "証拠金債務": "FINRA Margin Statistics",
-  "シラーCAPE": "multpl.com",
+  "シラーCAPE": "shillerdata.com（Shiller教授の公式データ）（manual/overrides.csv があればそちらを優先）",
   "予想EPS修正ランプ": "手入力（manual/eps.csv）"
  }
 }
