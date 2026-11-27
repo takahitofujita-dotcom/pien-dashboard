@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27 16:01 JST",
+ "generated_at": "2026-11-27 16:03 JST",
  "data_date": "2026-11-25",
  "cards": [
   {
@@ -5205,7 +5205,7 @@
   "n": 48
  },
  "errors": [
-  "シラーCAPE: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/table/by-month (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 61] Connection refused\"))"
+  "シラーCAPE: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/table/by-month (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
  ],
  "sources": {
   "NDX・VIX・VIX3M": "Yahoo Finance（yfinance）",
