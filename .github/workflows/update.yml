@@ -36,6 +36,6 @@ jobs:
             echo "データに変化なし（コミットしません）"
           else
             git add data/
-            git commit -m "data: $(jq -r .data_date data/dashboard.json) ピエン4モデルを更新"
+            git commit -m "data: $(jq -r .data_date data/dashboard.json) 天井・底シグナルを更新"
             git push
           fi

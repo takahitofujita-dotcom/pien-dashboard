@@ -1,4 +1,4 @@
-"""ピエン4モデル ダッシュボード 更新スクリプト
+"""米国株 天井・底シグナル 更新スクリプト
 
 材料値を自動取得し、config/thresholds.json のしきい値で点数を計算して
 data/dashboard.json を生成する。動画の読み上げ値（reference/*.csv）とも突き合わせる。
@@ -160,7 +160,7 @@ def build(offline: Path | None) -> dict:
     margin = safe("FINRA証拠金債務", finra_margin, offline)
     cape = safe("シラーCAPE", shiller_cape, offline)
 
-    # ---------- 日次：頂点・パニック
+    # ---------- 日次：有頂天・パニック
     d = pd.DataFrame({"ndx": ndx})
     d["dev"] = (ndx / ndx.rolling(200).mean() - 1) * 100
     d["rsi2"] = rsi(ndx, 2)

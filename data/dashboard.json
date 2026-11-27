@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-11-27 16:03 JST",
+ "generated_at": "2026-11-27 18:14 JST",
  "data_date": "2026-11-25",
  "cards": [
   {
    "key": "top",
-   "name": "頂点",
+   "name": "有頂天",
    "freq": "日次",
    "max": 15,
    "signal": 12.5,
@@ -4492,7 +4492,7 @@
   "materials": [
    {
     "d": "2026-09-25",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": 11.9,
     "mine_value": 11.8971,
@@ -4502,7 +4502,7 @@
    },
    {
     "d": "2026-09-25",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": -0.6996,
     "mine_value": -0.7005,
@@ -4512,7 +4512,7 @@
    },
    {
     "d": "2026-09-25",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": 77.6,
     "mine_value": 77.5771,
@@ -4522,7 +4522,7 @@
    },
    {
     "d": "2026-10-01",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": 11.1,
     "mine_value": 11.1176,
@@ -4532,7 +4532,7 @@
    },
    {
     "d": "2026-10-01",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": 77.6,
     "mine_value": 77.5761,
@@ -4542,7 +4542,7 @@
    },
    {
     "d": "2026-10-02",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": 12.1,
     "mine_value": 12.1164,
@@ -4552,7 +4552,7 @@
    },
    {
     "d": "2026-10-02",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": -0.8059,
     "mine_value": -0.8064,
@@ -4562,7 +4562,7 @@
    },
    {
     "d": "2026-10-02",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": 94.4,
     "mine_value": 94.4126,
@@ -4572,7 +4572,7 @@
    },
    {
     "d": "2026-10-05",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": null,
     "mine_value": 12.9714,
@@ -4582,7 +4582,7 @@
    },
    {
     "d": "2026-10-05",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
     "mine_value": -0.8064,
@@ -4592,7 +4592,7 @@
    },
    {
     "d": "2026-10-05",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": 97.6,
     "mine_value": 97.5876,
@@ -4602,7 +4602,7 @@
    },
    {
     "d": "2026-10-06",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": 13.4,
     "mine_value": 13.374,
@@ -4612,7 +4612,7 @@
    },
    {
     "d": "2026-10-06",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
     "mine_value": -0.8064,
@@ -4622,7 +4622,7 @@
    },
    {
     "d": "2026-10-06",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": 98.5,
     "mine_value": 98.5168,
@@ -4632,7 +4632,7 @@
    },
    {
     "d": "2026-10-07",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": 13.0,
     "mine_value": 13.0142,
@@ -4642,7 +4642,7 @@
    },
    {
     "d": "2026-10-07",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
     "mine_value": -0.8064,
@@ -4652,7 +4652,7 @@
    },
    {
     "d": "2026-10-07",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": 73.7,
     "mine_value": 73.7894,
@@ -4662,7 +4662,7 @@
    },
    {
     "d": "2026-10-08",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": 11.3,
     "mine_value": 11.3306,
@@ -4672,7 +4672,7 @@
    },
    {
     "d": "2026-10-08",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
     "mine_value": -0.8064,
@@ -4682,7 +4682,7 @@
    },
    {
     "d": "2026-10-08",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": 16.8,
     "mine_value": 16.8254,
@@ -4692,7 +4692,7 @@
    },
    {
     "d": "2026-10-09",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX100 200日線乖離",
     "video_value": null,
     "mine_value": 11.7909,
@@ -4702,7 +4702,7 @@
    },
    {
     "d": "2026-10-09",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": -0.4612,
     "mine_value": -0.4629,
@@ -4712,7 +4712,7 @@
    },
    {
     "d": "2026-10-09",
-    "model": "頂点",
+    "model": "有頂天",
     "label": "NDX RSI(2) 買われすぎ",
     "video_value": null,
     "mine_value": 46.6621,
@@ -5205,7 +5205,7 @@
   "n": 48
  },
  "errors": [
-  "シラーCAPE: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/table/by-month (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+  "シラーCAPE: HTTPSConnectionPool(host='www.multpl.com', port=443): Max retries exceeded with url: /shiller-pe/table/by-month (Caused by NewConnectionError(\"HTTPSConnection(host='www.multpl.com', port=443): Failed to establish a new connection: [Errno 61] Connection refused\"))"
  ],
  "sources": {
   "NDX・VIX・VIX3M": "Yahoo Finance（yfinance）",

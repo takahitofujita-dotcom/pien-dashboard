@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ピエン4モデル ダッシュボード</title>
+<title>米国株 天井・底シグナル</title>
 <style>
   :root{--bg:#0b1424;--card:#12203a;--line:#2a3a55;--grid:#22314a;--text:#eef2f8;--sub:#9aa8bd;
     --muted:#6f7f96;--cyan:#5fd0ee;--red:#ff6b8a;--amber:#ffc56b;--green:#6ee7a8}
@@ -49,8 +49,8 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="eyebrow">NASDAQ100 相場モデル</p>
-  <h1>ピエン4モデル ダッシュボード</h1>
+  <p class="eyebrow">NASDAQ100｜有頂天・パニック・潮位・バブルの4モデル</p>
+  <h1>米国株 天井・底シグナル</h1>
   <p class="lead" id="lead">読み込み中…</p>
 
   <div class="grid" id="cards"></div>
@@ -62,7 +62,7 @@
     <span><span class="sw" style="background:var(--red);height:1px;border-top:1px dashed var(--red)"></span>シグナル（12.5点）</span>
   </div>
   <div class="charts">
-    <section class="card"><div class="mh"><h2>頂点</h2><span class="freq">日次・直近2年</span></div><div class="chartbox"><canvas id="c-top"></canvas></div></section>
+    <section class="card"><div class="mh"><h2>有頂天</h2><span class="freq">日次・直近2年</span></div><div class="chartbox"><canvas id="c-top"></canvas></div></section>
     <section class="card"><div class="mh"><h2>パニック</h2><span class="freq">日次・直近2年</span></div><div class="chartbox"><canvas id="c-panic"></canvas></div></section>
     <section class="card"><div class="mh"><h2>潮位</h2><span class="freq">週次</span></div><div class="chartbox"><canvas id="c-tide"></canvas></div></section>
     <section class="card"><div class="mh"><h2>バブル判定</h2><span class="freq">月次</span></div><div class="chartbox"><canvas id="c-bubble"></canvas></div></section>
@@ -154,7 +154,7 @@ fetch('data/dashboard.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
   $('lead').textContent=`データ ${D.data_date}（米国引け）時点｜最終更新 ${D.generated_at}｜毎営業日 自動更新`;
   cards(D); charts(D); reference(D);
   $('foot').innerHTML='出典：'+Object.entries(D.sources).map(([k,v])=>`${esc(k)}＝${esc(v)}`).join('／')+
-    '<br>※点数は動画「ピエンモデル」の仕組みを、読み上げられた数値から推定して再現したもので、公式の値ではありません。個人の参考用。'+
+    '<br>※点数はYouTube動画で紹介された4つの相場モデルの仕組みを、読み上げられた数値から推定して再現したもので、公式の値ではありません。個人の参考用。'+
     (D.errors.length?`<br><span class="err">今回取得できなかったデータ：${D.errors.map(esc).join('／')}</span>`:'');
 }).catch(e=>{$('lead').innerHTML=`<span class="err">データを読み込めませんでした：${esc(e)}</span>`;});
 </script>
