@@ -1,0 +1,34 @@
+{
+  "_note": "点数のしきい値。動画で読み上げられた数値と点数の組から推定したもので公式値ではない。dir=high は値が大きいほど加点、low は小さいほど加点。p5/p25 は 5点/2.5点 になる境目（null なら その段階なし）。observed=動画で確認できた境目、guess=未観測のため仮置き。",
+  "top": {
+    "name": "頂点", "freq": "日次", "max": 15, "signal": 12.5,
+    "materials": {
+      "dev":  {"label": "NDX100 200日線乖離", "unit": "%", "dir": "high", "p5": 12.0, "p25": 10.0, "basis": "5点=observed(11.9〜12.1の間) / 2.5点=guess(11.1で2.5点、下限未観測)"},
+      "fsi":  {"label": "STLFSI4 金融ストレス", "unit": "", "dir": "low", "p5": -0.75, "p25": 0.0, "basis": "5点=observed(-0.70〜-0.81の間) / 2.5点=guess(-0.46で2.5点、上限未観測)"},
+      "rsi2": {"label": "NDX RSI(2) 買われすぎ", "unit": "", "dir": "high", "p5": 95.0, "p25": 90.0, "basis": "5点=observed(94.4〜97.6の間) / 2.5点=observed(77.6〜94.4の間)"}
+    }
+  },
+  "panic": {
+    "name": "パニック", "freq": "日次", "max": 15, "signal": 12.5,
+    "materials": {
+      "ratio": {"label": "VIX÷VIX3M 期間構造", "unit": "", "dir": "high", "p5": 1.0, "p25": 0.95, "basis": "5点=observed(0.979〜1.103の間) / 2.5点=observed(0.943〜0.979の間)"},
+      "vix":   {"label": "VIX 水準", "unit": "", "dir": "high", "p5": 30.0, "p25": 20.0, "basis": "5点=guess(未観測) / 2.5点=observed(19.92〜21.15の間)"},
+      "rsi2":  {"label": "NDX RSI(2) 売られすぎ", "unit": "", "dir": "low", "p5": 10.0, "p25": 20.0, "basis": "5点=observed(8.2〜30.1の間) / 2.5点=guess(未観測)"}
+    }
+  },
+  "tide": {
+    "name": "潮位", "freq": "週次", "max": 15, "signal": 12.5,
+    "materials": {
+      "eps":  {"label": "予想EPS修正ランプ×2（手入力）", "unit": "点", "manual": true, "basis": "ランプ1つ5点・2つで10点。manual/eps.csv に入力"},
+      "rate": {"label": "米10年実質金利 13週変化", "unit": "%pt", "dir": "low", "p5": 0.0, "p25": null, "basis": "5点=guess(低下で加点、2026年は上昇で0点)"}
+    }
+  },
+  "bubble": {
+    "name": "バブル判定", "freq": "月次", "max": 15, "signal": 12.5,
+    "materials": {
+      "cape":   {"label": "シラーCAPE", "unit": "倍", "dir": "high", "p5": 35.0, "p25": 30.0, "basis": "5点=guess(40.11で5点、下限未観測) / 2.5点=guess"},
+      "margin": {"label": "証拠金債務 前年比", "unit": "%", "dir": "high", "p5": 25.0, "p25": 10.0, "basis": "5点=guess(+31.4で5点、下限未観測) / 2.5点=guess"},
+      "dev":    {"label": "NDX 200日線乖離 月末値", "unit": "%", "dir": "high", "p5": 25.0, "p25": 10.0, "basis": "2.5点=observed(1.6〜19.5の間) / 5点=guess(19.5超)"}
+    }
+  }
+}

@@ -1,0 +1,41 @@
+name: update-dashboard
+
+on:
+  schedule:
+    # 火〜土 07:30 JST（米国市場の引け後）。祝日はデータが変わらないのでコミットされない
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch & build
+        run: python scripts/update.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # 生成時刻だけの差分ではコミットしない
+          new=$(jq -S 'del(.generated_at)' data/dashboard.json)
+          old=$(git show HEAD:data/dashboard.json 2>/dev/null | jq -S 'del(.generated_at)' || echo "")
+          if [ "$new" = "$old" ]; then
+            echo "データに変化なし（コミットしません）"
+          else
+            git add data/
+            git commit -m "data: $(jq -r .data_date data/dashboard.json) ピエン4モデルを更新"
+            git push
+          fi

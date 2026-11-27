@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ピエン4モデル ダッシュボード</title>
+<style>
+  :root{--bg:#0b1424;--card:#12203a;--line:#2a3a55;--grid:#22314a;--text:#eef2f8;--sub:#9aa8bd;
+    --muted:#6f7f96;--cyan:#5fd0ee;--red:#ff6b8a;--amber:#ffc56b;--green:#6ee7a8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-feature-settings:"tnum";
+    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:26px 16px 40px}
+  .eyebrow{color:var(--amber);font-weight:700;margin:0}
+  h1{font-size:clamp(26px,5vw,40px);margin:2px 0 4px}
+  .lead{color:var(--sub);margin:0 0 18px;font-size:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .mh h2{margin:0;font-size:20px}
+  .freq{color:var(--sub);font-size:13px}
+  .score{font-size:46px;font-weight:800;margin:6px 0 0;line-height:1.1}
+  .score small{font-size:18px;color:var(--sub);font-weight:600}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;
+    border:1px solid var(--line);color:var(--sub);margin-left:6px;vertical-align:middle}
+  .pill.on{background:var(--red);color:#0b1424;border-color:var(--red)}
+  .meta{color:var(--sub);font-size:13px;margin:4px 0 10px}
+  .warn{color:var(--amber);font-size:13px;margin:6px 0 0}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:6px 6px;border-bottom:1px solid var(--grid);text-align:right;vertical-align:top}
+  th:first-child,td:first-child{text-align:left}
+  th{color:var(--sub);font-weight:600}
+  td.pt{font-weight:800}
+  td.pt.p5{color:var(--red)} td.pt.p25{color:var(--amber)} td.pt.p0{color:var(--muted)}
+  .th{color:var(--muted);font-size:11px}
+  h3{font-size:17px;margin:26px 0 10px}
+  .charts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .chartbox{position:relative;height:210px}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin:4px 0 8px;flex-wrap:wrap}
+  .sw{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:5px}
+  details{margin-top:10px} summary{cursor:pointer;color:var(--sub);font-size:14px}
+  .ok{color:var(--green)} .ng{color:var(--red)}
+  footer{color:var(--muted);font-size:12px;margin-top:18px;line-height:1.8}
+  .err{color:var(--red)}
+  @media (max-width:760px){.grid,.charts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">NASDAQ100 相場モデル</p>
+  <h1>ピエン4モデル ダッシュボード</h1>
+  <p class="lead" id="lead">読み込み中…</p>
+
+  <div class="grid" id="cards"></div>
+
+  <h3>点数の推移</h3>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--cyan)"></span>自前計算</span>
+    <span><span class="dot" style="background:var(--amber)"></span>動画の読み上げ値</span>
+    <span><span class="sw" style="background:var(--red);height:1px;border-top:1px dashed var(--red)"></span>シグナル（12.5点）</span>
+  </div>
+  <div class="charts">
+    <section class="card"><div class="mh"><h2>頂点</h2><span class="freq">日次・直近2年</span></div><div class="chartbox"><canvas id="c-top"></canvas></div></section>
+    <section class="card"><div class="mh"><h2>パニック</h2><span class="freq">日次・直近2年</span></div><div class="chartbox"><canvas id="c-panic"></canvas></div></section>
+    <section class="card"><div class="mh"><h2>潮位</h2><span class="freq">週次</span></div><div class="chartbox"><canvas id="c-tide"></canvas></div></section>
+    <section class="card"><div class="mh"><h2>バブル判定</h2><span class="freq">月次</span></div><div class="chartbox"><canvas id="c-bubble"></canvas></div></section>
+  </div>
+
+  <h3>動画との答え合わせ</h3>
+  <section class="card">
+    <div id="refsum"></div>
+    <details><summary>材料ごとの比較を見る</summary><table id="reftbl"></table></details>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="assets/chart.umd.min.js"></script>
+<script>
+const C={cyan:'#5fd0ee',red:'#ff6b8a',amber:'#ffc56b',grid:'#22314a',sub:'#9aa8bd',text:'#eef2f8'};
+Chart.defaults.color=C.sub; Chart.defaults.font.family=getComputedStyle(document.body).fontFamily; Chart.defaults.font.size=12;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=(v,d=2)=>v==null?'—':(+v).toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ptCls=p=>p==null?'':p>=5?'p5':p>=2.5?'p25':'p0';
+
+function thText(m){
+  if(m.manual) return '手入力';
+  const op=m.dir==='high'?'≥':'≤', u=m.unit==='%'?'%':'';
+  const a=[]; if(m.p5!=null)a.push(`${op}${m.p5}${u}→5`); if(m.p25!=null)a.push(`${op}${m.p25}${u}→2.5`);
+  return a.join(' / ');
+}
+
+function cards(D){
+  $('cards').innerHTML=D.cards.map(c=>{
+    const on=c.score!=null&&c.score>=c.signal;
+    const diff=c.prev==null||c.score==null?'':`前回 ${num(c.prev,1)} → ${num(c.score,1)}`;
+    let warn='';
+    if(!c.complete) warn+='<p class="warn">一部の材料が取得できず、点数は取れた分だけの合計です。</p>';
+    if(c.key==='tide'){
+      warn+= c.eps_last==null ? '<p class="warn">EPS修正ランプが未入力です（manual/eps.csv）。</p>'
+        : c.eps_age_weeks>=2 ? `<p class="warn">EPS修正ランプは ${esc(c.eps_last)} の入力を引き継いでいます（${c.eps_age_weeks}週前）。</p>`:'';
+    }
+    const rows=c.materials.map(m=>`<tr><td>${esc(m.label)}<div class="th">${esc(thText(m))}</div></td>
+      <td>${m.manual?'':num(m.value,m.key==='fsi'||m.key==='ratio'?3:2)+(m.unit==='%'?'%':'')}</td>
+      <td class="pt ${ptCls(m.pt)}">${m.pt==null?'—':num(m.pt,1)}</td></tr>`).join('');
+    return `<section class="card" id="card-${c.key}">
+      <div class="mh"><h2>${esc(c.name)}モデル</h2><span class="freq">${esc(c.freq)}｜${esc(c.asof)}</span></div>
+      <p class="score">${c.score==null?'—':num(c.score,1)}<small> / ${c.max}</small>
+        <span class="pill ${on?'on':''}">${esc(c.status)}</span></p>
+      <p class="meta">${diff}${c.last_signal?`｜直近の点灯 ${esc(c.last_signal)}`:''}${c.ndx?`｜NDX ${num(c.ndx,0)}`:''}</p>
+      <table><tr><th>材料（しきい値）</th><th>値</th><th>点</th></tr>${rows}</table>${warn}</section>`;
+  }).join('');
+}
+
+function scoreChart(el, labels, mine, video, opts={}){
+  return new Chart(el,{type:'line',data:{labels,datasets:[
+      {data:mine,borderColor:C.cyan,borderWidth:2,pointRadius:0,pointHitRadius:6,stepped:true,spanGaps:true,label:'自前計算'},
+      {data:video,showLine:false,pointRadius:4.5,pointBackgroundColor:C.amber,pointBorderColor:'#12203a',pointBorderWidth:2,label:'動画'},
+      {data:labels.map(()=>12.5),borderColor:C.red,borderWidth:1,borderDash:[5,4],pointRadius:0,pointHitRadius:0,label:'シグナル'}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#0b1424',borderColor:'#2a3a55',borderWidth:1,
+        filter:it=>it.datasetIndex<2&&it.raw!=null,callbacks:{label:it=>` ${it.dataset.label} ${it.raw}点`}}},
+      scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:6,
+          callback(v){const s=this.getLabelForValue(v);return opts.month?s:s.slice(2,7).replace('-','/');}}},
+        y:{min:0,max:15,grid:{color:C.grid},border:{display:false},ticks:{stepSize:2.5,callback:v=>v%5===0?v:''}}}}});
+}
+
+function charts(D){
+  const R=D.reference.totals;
+  const vmap=m=>Object.fromEntries(R.filter(t=>t.model===m).map(t=>[t.d,t.video]));
+  const dl=D.daily.map(r=>r.d);
+  const vt=vmap('top'), vp=vmap('panic'), vw=vmap('tide'), vb=vmap('bubble');
+  scoreChart($('c-top'),dl,D.daily.map(r=>r.top),dl.map(d=>vt[d]??null));
+  scoreChart($('c-panic'),dl,D.daily.map(r=>r.pan),dl.map(d=>vp[d]??null));
+  const wl=D.weekly.map(r=>r.d); scoreChart($('c-tide'),wl,D.weekly.map(r=>r.tide),wl.map(d=>vw[d]??null));
+  const ml=D.monthly.map(r=>r.d); scoreChart($('c-bubble'),ml,D.monthly.map(r=>r.bubble),ml.map(d=>vb[d]??null),{month:true});
+}
+
+function reference(D){
+  const R=D.reference, pct=R.n?Math.round(R.hit/R.n*100):0;
+  const tot=R.totals.filter(t=>t.mine!=null), th=tot.filter(t=>Math.abs(t.mine-t.video)<0.01).length;
+  $('refsum').innerHTML=`<p style="margin:0">材料ごとの点数が動画と一致：<b>${R.hit} / ${R.n}</b>（${pct}%）　合計点が一致：<b>${th} / ${tot.length}</b></p>
+    <p class="meta" style="margin-top:6px">しきい値は動画の読み上げ値から推定したものです。ずれる材料は config/thresholds.json で調整できます。</p>`;
+  $('reftbl').innerHTML='<tr><th>日付</th><th>材料</th><th>動画の値</th><th>自前の値</th><th>動画の点</th><th>自前の点</th></tr>'+
+    R.materials.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(x.model)}：${esc(x.label)}</td><td>${num(x.video_value,2)}</td>
+      <td>${num(x.mine_value,2)}</td><td>${num(x.video_pt,1)}</td>
+      <td class="${x.match===true?'ok':x.match===false?'ng':''}">${num(x.mine_pt,1)}</td></tr>`).join('');
+}
+
+fetch('data/dashboard.json',{cache:'no-store'}).then(r=>r.json()).then(D=>{
+  $('lead').textContent=`データ ${D.data_date}（米国引け）時点｜最終更新 ${D.generated_at}｜毎営業日 自動更新`;
+  cards(D); charts(D); reference(D);
+  $('foot').innerHTML='出典：'+Object.entries(D.sources).map(([k,v])=>`${esc(k)}＝${esc(v)}`).join('／')+
+    '<br>※点数は動画「ピエンモデル」の仕組みを、読み上げられた数値から推定して再現したもので、公式の値ではありません。個人の参考用。'+
+    (D.errors.length?`<br><span class="err">今回取得できなかったデータ：${D.errors.map(esc).join('／')}</span>`:'');
+}).catch(e=>{$('lead').innerHTML=`<span class="err">データを読み込めませんでした：${esc(e)}</span>`;});
+</script>
+</body>
+</html>
