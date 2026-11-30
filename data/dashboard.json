@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-11-28 08:22 JST",
- "data_date": "2026-11-27",
+ "generated_at": "2026-12-01 08:30 JST",
+ "data_date": "2026-11-30",
  "cards": [
   {
    "key": "top",
@@ -9,17 +9,17 @@
    "max": 15,
    "signal": 12.5,
    "score": 2.5,
-   "prev": 5.0,
+   "prev": 2.5,
    "status": "平常",
    "complete": true,
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "last_signal": "2026-10-06",
    "materials": [
     {
      "key": "dev",
      "label": "NDX100 200日線乖離",
      "unit": "%",
-     "value": -4.88,
+     "value": -3.72,
      "pt": 0.0,
      "manual": false,
      "p5": 12.0,
@@ -43,7 +43,7 @@
      "key": "rsi2",
      "label": "NDX RSI(2) 買われすぎ",
      "unit": "",
-     "value": 72.87,
+     "value": 82.51,
      "pt": 0.0,
      "manual": false,
      "p5": 95.0,
@@ -52,7 +52,7 @@
      "basis": "5点=observed(94.4〜97.6の間) / 2.5点=observed(77.6〜94.4の間)"
     }
    ],
-   "ndx": 26726.39
+   "ndx": 27065.43
   },
   {
    "key": "panic",
@@ -61,17 +61,17 @@
    "max": 15,
    "signal": 12.5,
    "score": 5.0,
-   "prev": 7.5,
+   "prev": 5.0,
    "status": "平常",
    "complete": true,
-   "asof": "2026-11-27",
+   "asof": "2026-11-30",
    "last_signal": "2026-11-20",
    "materials": [
     {
      "key": "ratio",
      "label": "VIX÷VIX3M 期間構造",
      "unit": "",
-     "value": 0.9996,
+     "value": 0.9704,
      "pt": 2.5,
      "manual": false,
      "p5": 1.0,
@@ -83,7 +83,7 @@
      "key": "vix",
      "label": "VIX 水準",
      "unit": "",
-     "value": 23.81,
+     "value": 21.96,
      "pt": 2.5,
      "manual": false,
      "p5": 30.0,
@@ -95,7 +95,7 @@
      "key": "rsi2",
      "label": "NDX RSI(2) 売られすぎ",
      "unit": "",
-     "value": 72.87,
+     "value": 82.51,
      "pt": 0.0,
      "manual": false,
      "p5": 10.0,
@@ -134,7 +134,7 @@
      "key": "rate",
      "label": "米10年実質金利 13週変化",
      "unit": "%pt",
-     "value": 0.31,
+     "value": 0.37,
      "pt": 0.0,
      "manual": false,
      "p5": 0.0,
@@ -199,20 +199,6 @@
   }
  ],
  "daily": [
-  {
-   "d": "2024-11-27",
-   "ndx": 20744.49,
-   "top": 5.0,
-   "pan": 0.0,
-   "vix": 14.1
-  },
-  {
-   "d": "2024-11-29",
-   "ndx": 20930.37,
-   "top": 2.5,
-   "pan": 0.0,
-   "vix": 13.51
-  },
   {
    "d": "2024-12-02",
    "ndx": 21164.6,
@@ -3705,14 +3691,16 @@
    "top": 2.5,
    "pan": 5.0,
    "vix": 23.81
+  },
+  {
+   "d": "2026-11-30",
+   "ndx": 27065.43,
+   "top": 2.5,
+   "pan": 5.0,
+   "vix": 21.96
   }
  ],
  "weekly": [
-  {
-   "d": "2024-11-29",
-   "tide": 0.0,
-   "rate": 0.16
-  },
   {
    "d": "2024-12-06",
    "tide": 0.0,
@@ -4231,7 +4219,7 @@
   {
    "d": "2026-11-27",
    "tide": 10.0,
-   "rate": 0.31
+   "rate": 0.37
   }
  ],
  "monthly": [
