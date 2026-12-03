@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-02 09:05 JST",
- "data_date": "2026-12-01",
+ "generated_at": "2026-12-03 09:24 JST",
+ "data_date": "2026-12-02",
  "cards": [
   {
    "key": "top",
@@ -8,18 +8,18 @@
    "freq": "日次",
    "max": 15,
    "signal": 12.5,
-   "score": 5.0,
-   "prev": 2.5,
+   "score": 2.5,
+   "prev": 5.0,
    "status": "平常",
    "complete": true,
-   "asof": "2026-12-01",
+   "asof": "2026-12-02",
    "last_signal": "2026-10-06",
    "materials": [
     {
      "key": "dev",
      "label": "NDX100 200日線乖離",
      "unit": "%",
-     "value": -2.14,
+     "value": -2.74,
      "pt": 0.0,
      "manual": false,
      "p5": 12.0,
@@ -31,7 +31,7 @@
      "key": "fsi",
      "label": "STLFSI4 金融ストレス",
      "unit": "",
-     "value": -0.0697,
+     "value": -0.0694,
      "pt": 2.5,
      "manual": false,
      "p5": -0.75,
@@ -43,8 +43,8 @@
      "key": "rsi2",
      "label": "NDX RSI(2) 買われすぎ",
      "unit": "",
-     "value": 91.08,
-     "pt": 2.5,
+     "value": 68.28,
+     "pt": 0.0,
      "manual": false,
      "p5": 95.0,
      "p25": 90.0,
@@ -52,7 +52,7 @@
      "basis": "5点=observed(94.4〜97.6の間) / 2.5点=observed(77.6〜94.4の間)"
     }
    ],
-   "ndx": 27523.77
+   "ndx": 27367.55
   },
   {
    "key": "panic",
@@ -61,17 +61,17 @@
    "max": 15,
    "signal": 12.5,
    "score": 0.0,
-   "prev": 5.0,
+   "prev": 0.0,
    "status": "平常",
    "complete": true,
-   "asof": "2026-12-01",
+   "asof": "2026-12-02",
    "last_signal": "2026-11-20",
    "materials": [
     {
      "key": "ratio",
      "label": "VIX÷VIX3M 期間構造",
      "unit": "",
-     "value": 0.9269,
+     "value": 0.9077,
      "pt": 0.0,
      "manual": false,
      "p5": 1.0,
@@ -83,7 +83,7 @@
      "key": "vix",
      "label": "VIX 水準",
      "unit": "",
-     "value": 19.26,
+     "value": 18.38,
      "pt": 0.0,
      "manual": false,
      "p5": 30.0,
@@ -95,7 +95,7 @@
      "key": "rsi2",
      "label": "NDX RSI(2) 売られすぎ",
      "unit": "",
-     "value": 91.08,
+     "value": 68.28,
      "pt": 0.0,
      "manual": false,
      "p5": 10.0,
@@ -134,7 +134,7 @@
      "key": "rate",
      "label": "米10年実質金利 13週変化",
      "unit": "%pt",
-     "value": 0.35,
+     "value": 0.45,
      "pt": 0.0,
      "manual": false,
      "p5": 0.0,
@@ -3705,6 +3705,13 @@
    "top": 5.0,
    "pan": 0.0,
    "vix": 19.26
+  },
+  {
+   "d": "2026-12-02",
+   "ndx": 27367.55,
+   "top": 2.5,
+   "pan": 0.0,
+   "vix": 18.38
   }
  ],
  "weekly": [
@@ -4231,17 +4238,10 @@
   {
    "d": "2026-12-04",
    "tide": 10.0,
-   "rate": 0.35
+   "rate": 0.45
   }
  ],
  "monthly": [
-  {
-   "d": "2023-12",
-   "bubble": 5.0,
-   "cape": 31.45,
-   "margin": 2.7,
-   "dev": 14.1
-  },
   {
    "d": "2024-01",
    "bubble": 7.5,
@@ -4505,7 +4505,7 @@
     "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": -0.6996,
-    "mine_value": -0.7005,
+    "mine_value": -0.7001,
     "video_pt": 2.5,
     "mine_pt": 2.5,
     "match": true
@@ -4555,7 +4555,7 @@
     "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": -0.8059,
-    "mine_value": -0.8064,
+    "mine_value": -0.806,
     "video_pt": 5.0,
     "mine_pt": 5.0,
     "match": true
@@ -4585,7 +4585,7 @@
     "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
-    "mine_value": -0.8064,
+    "mine_value": -0.806,
     "video_pt": 5.0,
     "mine_pt": 5.0,
     "match": true
@@ -4615,7 +4615,7 @@
     "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
-    "mine_value": -0.8064,
+    "mine_value": -0.806,
     "video_pt": 5.0,
     "mine_pt": 5.0,
     "match": true
@@ -4645,7 +4645,7 @@
     "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
-    "mine_value": -0.8064,
+    "mine_value": -0.806,
     "video_pt": 5.0,
     "mine_pt": 5.0,
     "match": true
@@ -4675,7 +4675,7 @@
     "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": null,
-    "mine_value": -0.8064,
+    "mine_value": -0.806,
     "video_pt": 5.0,
     "mine_pt": 5.0,
     "match": true
@@ -4705,7 +4705,7 @@
     "model": "有頂天",
     "label": "STLFSI4 金融ストレス",
     "video_value": -0.4612,
-    "mine_value": -0.4629,
+    "mine_value": -0.4619,
     "video_pt": 2.5,
     "mine_pt": 2.5,
     "match": true
