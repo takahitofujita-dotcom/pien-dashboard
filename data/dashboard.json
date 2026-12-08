@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08 08:28 JST",
- "data_date": "2026-12-07",
+ "generated_at": "2026-12-09 08:27 JST",
+ "data_date": "2026-12-08",
  "cards": [
   {
    "key": "top",
@@ -12,14 +12,14 @@
    "prev": 2.5,
    "status": "平常",
    "complete": true,
-   "asof": "2026-12-07",
+   "asof": "2026-12-08",
    "last_signal": "2026-10-06",
    "materials": [
     {
      "key": "dev",
      "label": "NDX100 200日線乖離",
      "unit": "%",
-     "value": -6.09,
+     "value": -5.28,
      "pt": 0.0,
      "manual": false,
      "p5": 12.0,
@@ -43,7 +43,7 @@
      "key": "rsi2",
      "label": "NDX RSI(2) 買われすぎ",
      "unit": "",
-     "value": 12.17,
+     "value": 41.67,
      "pt": 0.0,
      "manual": false,
      "p5": 95.0,
@@ -52,7 +52,7 @@
      "basis": "5点=observed(94.4〜97.6の間) / 2.5点=observed(77.6〜94.4の間)"
     }
    ],
-   "ndx": 26454.18
+   "ndx": 26691.38
   },
   {
    "key": "panic",
@@ -60,18 +60,18 @@
    "freq": "日次",
    "max": 15,
    "signal": 12.5,
-   "score": 7.5,
-   "prev": 5.0,
+   "score": 5.0,
+   "prev": 7.5,
    "status": "平常",
    "complete": true,
-   "asof": "2026-12-07",
+   "asof": "2026-12-08",
    "last_signal": "2026-11-20",
    "materials": [
     {
      "key": "ratio",
      "label": "VIX÷VIX3M 期間構造",
      "unit": "",
-     "value": 0.9773,
+     "value": 0.9566,
      "pt": 2.5,
      "manual": false,
      "p5": 1.0,
@@ -83,7 +83,7 @@
      "key": "vix",
      "label": "VIX 水準",
      "unit": "",
-     "value": 23.26,
+     "value": 21.83,
      "pt": 2.5,
      "manual": false,
      "p5": 30.0,
@@ -95,8 +95,8 @@
      "key": "rsi2",
      "label": "NDX RSI(2) 売られすぎ",
      "unit": "",
-     "value": 12.17,
-     "pt": 2.5,
+     "value": 41.67,
+     "pt": 0.0,
      "manual": false,
      "p5": 10.0,
      "p25": 20.0,
@@ -115,7 +115,7 @@
    "prev": 10.0,
    "status": "平常",
    "complete": true,
-   "asof": "2026-12-04",
+   "asof": "2026-12-11",
    "last_signal": null,
    "materials": [
     {
@@ -134,7 +134,7 @@
      "key": "rate",
      "label": "米10年実質金利 13週変化",
      "unit": "%pt",
-     "value": 0.47,
+     "value": 0.29,
      "pt": 0.0,
      "manual": false,
      "p5": 0.0,
@@ -144,7 +144,7 @@
     }
    ],
    "eps_last": "2026-10-09",
-   "eps_age_weeks": 8
+   "eps_age_weeks": 9
   },
   {
    "key": "bubble",
@@ -3698,6 +3698,13 @@
    "top": 2.5,
    "pan": 7.5,
    "vix": 23.26
+  },
+  {
+   "d": "2026-12-08",
+   "ndx": 26691.38,
+   "top": 2.5,
+   "pan": 5.0,
+   "vix": 21.83
   }
  ],
  "weekly": [
@@ -4220,6 +4227,11 @@
    "d": "2026-12-04",
    "tide": 10.0,
    "rate": 0.47
+  },
+  {
+   "d": "2026-12-11",
+   "tide": 10.0,
+   "rate": 0.29
   }
  ],
  "monthly": [
